@@ -1,8 +1,15 @@
 package com.hbn.learning.entity;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Employee {
 
-	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	private String name,gender;
 	private int salary;
@@ -11,8 +18,7 @@ public class Employee {
 		
 	}
 	
-	public Employee(int id, String name, String gender, int salary) {
-		this.id = id;
+	public Employee(String name, String gender, int salary) {
 		this.name = name;
 		this.gender = gender;
 		this.salary = salary;
