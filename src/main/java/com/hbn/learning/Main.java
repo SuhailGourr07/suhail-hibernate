@@ -1,9 +1,11 @@
 package com.hbn.learning;
 
+import java.util.List;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.cfg.Configuration;
+import org.hibernate.query.Query;
 
 import com.hbn.learning.entity.Employee;
 
@@ -16,31 +18,35 @@ public class Main {
              Transaction transaction = session.beginTransaction();
              
              Employee emp1 = new Employee("Aayat","Female",86000,"HCL");
-//             Employee emp2 = new Employee("Arsh Gourr","Male",38000);
-//             Employee emp3 = new Employee("Shifa Gourr","Female",68000);
-//             Employee emp4 = new Employee("Sana Gourr","Female",98000);
-//             Employee emp5 = new Employee("Sohail Gourr","Male",76000);
              
-    //         session.persist(emp1);
-//             session.persist(emp2);
-//             session.persist(emp3);
-//             session.persist(emp4);
-//             session.persist(emp5);
+             Query<Employee> query = session.createNamedQuery("Employee.findEmployeeById", Employee.class);  
              
+             query.setParameter("i", 8);
              
-//         Employee employee = session.find(Employee.class, 52);
-//         System.out.println(employee);
-         
-         
-//         session.load(emp1, 24);
-//         System.out.println(emp1);
+             List<Employee> employees = query.getResultList();
+           
+             System.out.println(employees);
+             
+             System.out.println();
+             
+             Query<Employee> q = session.createNamedQuery("Employee.findEmployeeByGender", Employee.class); 
+             
+             q.setParameter("g", "Male");
+             
+             System.out.println(q.list());
              
              
+             System.out.println();	
              
-             transaction.commit();
+             Query<Employee> qry = session.createNamedQuery("Employee.findMaxSalary", Employee.class); 
              
+             qry.setParameter("s", 50000);
              
-    
+             List<Employee> emps = qry.getResultList();
+            
+             System.out.println(emps);
+             
+             session.close();
 	}
 
 }

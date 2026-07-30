@@ -4,16 +4,23 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Transient;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 
+@NamedQuery(
+		name = "Employee.findEmployeeById",
+		query = "from Employee where id = :i"
+		)
+@NamedQuery(
+		name = "Employee.findEmployeeByGender",
+		query = "from Employee where gender = :g"
+		)
+@NamedQuery(
+		name = "Employee.findMaxSalary",
+		query = "from Employee where salary > :s"
+		)
 
-//@Data
-//@AllArgsConstructor
-//@NoArgsConstructor
 
 @Entity
 public class Employee {
