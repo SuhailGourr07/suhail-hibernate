@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 
 
 
@@ -16,7 +17,7 @@ public class Employee {
 	private String name,gender;
 	private int salary;
 	
-	
+	@OneToOne
 	private Address address;
 	
 	
@@ -29,7 +30,6 @@ public class Employee {
 		this.gender = gender;
 		this.salary = salary;
 	}
-	
 	
 	public Address getAddress() {
 		return address;

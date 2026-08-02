@@ -13,27 +13,27 @@ public class Main {
 	public static void main(String[] args) {
 				
 		Address add1 = new Address("Noida", "UP", 201301);
-		
-		Employee emp = new Employee();
-		emp.setName("Zuni");
-		emp.setGender("Female");
-		emp.setSalary(78000);
-		emp.setAddress(add1);
-		
+		Employee emp = new Employee();	
 		
 	         SessionFactory sessionFactory =	HibernateConfig.getSessionFactory();
              Session session =	sessionFactory.openSession();
              Transaction transaction = session.beginTransaction();
+                       
+                         
+             emp.setName("Zuni");
+             emp.setGender("Female");
+             emp.setSalary(87000);
+             emp.setAddress(add1);
              
-             
-             
-             
-             
-           Employee empp = session.find(Employee.class, 10);
-           System.out.println(empp);
-             
-             
-             session.close();
+//           session.persist(emp);
+//           session.persist(add1);
+           
+//           transaction.commit();
+           
+           
+          Employee employee = session.find(Employee.class, 1);
+          System.out.println(employee);
+//          System.out.println(employee.getAddress());
 	}
 
 }
