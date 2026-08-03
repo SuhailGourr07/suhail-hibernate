@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 
 
@@ -17,7 +18,8 @@ public class Employee {
 	private String name,gender;
 	private int salary;
 	
-	@OneToOne
+	@OneToOne(mappedBy = "employee")
+	@JoinColumn(name = "add_id")
 	private Address address;
 	
 	

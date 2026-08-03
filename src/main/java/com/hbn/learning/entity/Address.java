@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 
 @Entity
 public class Address {
@@ -14,11 +15,25 @@ public class Address {
 	private String city,state;
 	private int pinCode;
 	
+	@OneToOne
+	private Employee employee;
+	
+	public Address() {
+		
+	}
+	
 	public Address(String city, String state, int pinCode) {
-		super();
 		this.city = city;
 		this.state = state;
 		this.pinCode = pinCode;
+	}
+
+	public Employee getEmployee() {
+		return employee;
+	}
+
+	public void setEmployee(Employee employee) {
+		this.employee = employee;
 	}
 
 	public int getId() {
