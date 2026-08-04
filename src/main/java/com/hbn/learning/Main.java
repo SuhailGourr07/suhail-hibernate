@@ -1,6 +1,9 @@
 package com.hbn.learning;
 
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -13,6 +16,9 @@ public class Main {
 	public static void main(String[] args) {
 				
 		Address add1 = new Address("Noida", "UP", 201301);
+		Address add2 = new Address("Agra", "UP", 401301);
+		Address add3 = new Address("Gurgaon", "HR", 271301);
+		Address add4 = new Address("Mumbai", "MH", 911301);
 		
 		Employee emp = new Employee();	
 		
@@ -20,16 +26,23 @@ public class Main {
              Session session =	sessionFactory.openSession();
              Transaction transaction = session.beginTransaction();
                        
+             List<Address> listOfAdd = new ArrayList<>();
+             listOfAdd.add(add1);
+             listOfAdd.add(add2);
+             listOfAdd.add(add3);
+             listOfAdd.add(add4);
                          
              emp.setName("Suhail");
              emp.setGender("Male");
              emp.setSalary(89000);
-             emp.setAddress(add1);
-             
-             add1.setEmployee(emp);
+             emp.setAddress(listOfAdd);
+           
              
             session.persist(emp);
-            session.persist(add1);
+//            session.persist(add1);
+//            session.persist(add2);
+//            session.persist(add3);
+//            session.persist(add4);
            
            transaction.commit();
            
@@ -38,9 +51,6 @@ public class Main {
           System.out.println(employee);
 //          System.out.println(employee.getAddress());
           
-          Address address = session.find(Address.class, 1);
-          System.out.println(address);
-          System.out.println(address.getEmployee());
 	}
 
 }
