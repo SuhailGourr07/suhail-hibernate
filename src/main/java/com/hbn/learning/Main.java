@@ -22,7 +22,7 @@ public class Main {
 		
 		Employee emp = new Employee();	
 		
-	         SessionFactory sessionFactory =	HibernateConfig.getSessionFactory();
+	         SessionFactory sessionFactory = HibernateConfig.getSessionFactory();
              Session session =	sessionFactory.openSession();
              Transaction transaction = session.beginTransaction();
                        
@@ -36,21 +36,30 @@ public class Main {
              emp.setGender("Male");
              emp.setSalary(89000);
              emp.setAddress(listOfAdd);
+             
+             add1.setEmployee(emp);
+             add2.setEmployee(emp);
+             add3.setEmployee(emp);
+             add4.setEmployee(emp);
            
              
-            session.persist(emp);
+//            session.persist(emp);
 //            session.persist(add1);
 //            session.persist(add2);
 //            session.persist(add3);
 //            session.persist(add4);
            
-           transaction.commit();
+//           transaction.commit();
            
            
           Employee employee = session.find(Employee.class, 1);
           System.out.println(employee);
-//          System.out.println(employee.getAddress());
+          System.out.println(employee.getAddress());
           
+          
+        Address address = session.find(Address.class, 4);
+        System.out.println(address);
+        System.out.println(address.getEmployee());
 	}
 
 }

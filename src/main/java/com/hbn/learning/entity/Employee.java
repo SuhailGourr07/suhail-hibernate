@@ -20,7 +20,7 @@ public class Employee {
 	private String name,gender;
 	private int salary;
 	
-	@OneToMany(cascade = CascadeType.ALL)
+	@OneToMany(cascade = CascadeType.ALL, mappedBy = "employee")
 	private List<Address> address;
 	
 	
@@ -67,15 +67,10 @@ public class Employee {
 		return salary;
 	}
 
+	
 	@Override
 	public String toString() {
-		return "Employee [id=" + id + ", name=" + name + ", gender=" + gender + ", salary=" + salary + ", address="
-				+ address + "]";
+		return "Employee [id=" + id + ", name=" + name + ", gender=" + gender + ", salary=" + salary + "]";
 	}
-
-//	@Override
-//	public String toString() {
-//		return "Employee [id=" + id + ", name=" + name + ", gender=" + gender + ", salary=" + salary + "]";
-//	}
 	
 }
