@@ -1,10 +1,12 @@
 package com.hbn.learning.entity;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.ManyToMany;
 
 @Entity
 public class Address {
@@ -15,8 +17,8 @@ public class Address {
 	private String city,state;
 	private int pinCode;
 	
-	@ManyToOne
-	private Employee employee;
+	@ManyToMany
+	private List<Employee> employee;
 	
 	public Address() {
 		
@@ -29,11 +31,11 @@ public class Address {
 	}
 	
 
-	public Employee getEmployee() {
+	public List<Employee> getEmployee() {
 		return employee;
 	}
 
-	public void setEmployee(Employee employee) {
+	public void setEmployee(List<Employee> employee) {
 		this.employee = employee;
 	}
 

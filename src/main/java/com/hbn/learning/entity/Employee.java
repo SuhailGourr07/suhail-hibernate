@@ -7,7 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.ManyToMany;
 
 
 
@@ -20,7 +20,7 @@ public class Employee {
 	private String name,gender;
 	private int salary;
 	
-	@OneToMany(cascade = CascadeType.ALL, mappedBy = "employee")
+	@ManyToMany(cascade = CascadeType.ALL)
 	private List<Address> address;
 	
 	
